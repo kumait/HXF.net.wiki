@@ -86,5 +86,54 @@ The above code shows how simple it is to expose an interface as a web service, a
 
 ### Testing The Service
 
-It is now the time to check if your service is running correctly. To do this, run your web project and navigate to your generic handler, Visual Studio doesn't allow a handler to be set as a start up page so you might need to enter the URL for the handler manually in your browser.
+It is now the time to check if your service is running correctly. To do this, run your web project and navigate to your generic handler, Visual Studio doesn't allow a handler to be set as a start up page so you might need to enter the URL for the handler manually in your browser. The image below shows what you should see when you navigate to the handler URL.
 
+HXF-WS depends on a simple JSON-based language to describe the web service, the service descriptor serves as a standard way to describe the service. Click on "View Service Description" link to see the service description of your service, you should see something like this:
+
+```json
+{
+  "Name": "sample",
+  "Platform": "DOTNET",
+  "Description": "Sample HXF Service",
+  "Url": null,
+  "Interfaces": [
+    {
+      "Name": "test",
+      "Description": "test service",
+      "Methods": [
+        {
+          "Name": "SayHello",
+          "Description": null,
+          "Parameters": [
+            {
+              "Name": "name",
+              "Description": null,
+              "Type": "String"
+            }
+          ],
+          "ReturnType": "String"
+        },
+        {
+          "Name": "Sum",
+          "Description": null,
+          "Parameters": [
+            {
+              "Name": "x",
+              "Description": null,
+              "Type": "Int32"
+            },
+            {
+              "Name": "y",
+              "Description": null,
+              "Type": "Int32"
+            }
+          ],
+          "ReturnType": "Int32"
+        }
+      ]
+    }
+  ]
+}
+```
+
+The next section will show you how to consume the service you created.

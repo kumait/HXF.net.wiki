@@ -13,7 +13,7 @@ Create a new solution in Visual Studio, the "ASP.NET Empty Web Application" is t
 ### Creating Interface and Class
 HXF allows you to expose any POCI (Plain Old C# Interface, or to be more accurate any .net interface written in any .net language) as a web service, you are not required to implement any custom interfaces nor using any special attributes, and there is no restriction on the types you can return from your web methods.
 
-Create a new interface and name it as "ISampleService", add two methods to the interface as below.
+Create a new interface and name it as `ISampleService`, add two methods to the interface as below.
 
 ```c#
 public interface ISampleService
@@ -23,7 +23,7 @@ public interface ISampleService
 }
 ```
 
-Create also a new class that implements the above interface as below.
+Create also a new class named `SampleService` that implements the above interface as below.
 
 ```c#
 public class SampleService: ISampleService
@@ -40,6 +40,48 @@ public class SampleService: ISampleService
 }
 ```
 
+That's all you need from your side. It is time now to expose the above interface as a HXF web service.
+
 ### Creating The Generic Handler
+
+Add a Generic Handler to your project and name it as "Service.ashx" for example, the code for the new handler will look like below.
+
+```c#
+public class Service : IHttpHandler
+{
+
+    public void ProcessRequest(HttpContext context)
+    {
+        context.Response.ContentType = "text/plain";
+        context.Response.Write("Hello World");
+    }
+
+    public bool IsReusable
+    {
+        get
+        {
+            return false;
+        }
+    }
+}
+```
+
+The core of HXF-WS depends on a class called "HxfHandler" which implements "IHttpHandler". So, You are going to change your handler code to make it extend "HxfHandler" instead of implementing "IHttpHandler" directly. You will also write a constructor in your handler to tell the HXF what interfaces are you going to expose as services. Note that you can use a single handler to expose multiple interfaces as one service.
+
+Change your handler code to look as below.
+
+```c#
+public class Service : HxfHandler
+{
+    public Service()
+    {
+        ServiceConfig sconf = new ServiceConfig("sample", "Sample HXF Service");
+        sconf.AddInterfaceConfig("test", "test service", typeof(ISampleService), typeof(SampleService));
+        this.runtimeConfig.ServiceConfig = sconf;
+    }
+}
+```
+
+The above code shows how simple it is to expose an interface as a web service, as you can see, you need only to create a `ServiceConfig` instance and add the interfaces you need to be exposed to it, the last line assigns your `ServiceConfig` instance to the `runtimeConfig` property of `HxfHandler`. You can use `runtimeConfig` to customize the handler. This is covered in other tutorials. 
 
 ### Testing The Service

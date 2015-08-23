@@ -10,6 +10,8 @@ _This tutorial shows how to create a light-weight web service based on HXF._
 
 Create a new solution in Visual Studio, the "ASP.NET Empty Web Application" is the recommended template for this tutorial. Set the name of the web project to something like "HXFWebService" and the solution name to "HXFTest".
 
+![Creating Solution](https://github.com/kumait/HXF.net/blob/master/WikiAssets/images/FCB19A1E-B160-4361-9425-737DC9ED5C40.PNG)
+
 ### Creating Interface and Class
 HXF allows you to expose any POCI (Plain Old C# Interface, or to be more accurate any .net interface written in any .net language) as a web service, you are not required to implement any custom interfaces nor using any special attributes, and there is no restriction on the types you can return from your web methods.
 
@@ -76,7 +78,7 @@ public class Service : HxfHandler
     public Service()
     {
         ServiceConfig sconf = new ServiceConfig("sample", "Sample HXF Service");
-        sconf.AddInterfaceConfig("test", "test service", typeof(ISampleService), typeof(SampleService));
+        sconf.AddInterfaceConfig("SampleService", "sample service", typeof(ISampleService), typeof(SampleService));
         this.runtimeConfig.ServiceConfig = sconf;
     }
 }
@@ -88,6 +90,8 @@ The above code shows how simple it is to expose an interface as a web service, a
 
 It is now the time to check if your service is running correctly. To do this, run your web project and navigate to your generic handler, Visual Studio doesn't allow a handler to be set as a start up page so you might need to enter the URL for the handler manually in your browser. The image below shows what you should see when you navigate to the handler URL.
 
+![HXF Web Service](https://github.com/kumait/HXF.net/blob/master/WikiAssets/images/C5B36536-B461-4758-83FA-0EA0C7A76511.PNG)
+
 HXF-WS depends on a simple JSON-based language to describe the web service, the service descriptor serves as a standard way to describe the service. Click on "View Service Description" link to see the service description of your service, you should see something like this:
 
 ```json
@@ -98,8 +102,8 @@ HXF-WS depends on a simple JSON-based language to describe the web service, the 
   "Url": null,
   "Interfaces": [
     {
-      "Name": "test",
-      "Description": "test service",
+      "Name": "SampleService",
+      "Description": "sample service",
       "Methods": [
         {
           "Name": "SayHello",
@@ -137,3 +141,36 @@ HXF-WS depends on a simple JSON-based language to describe the web service, the 
 ```
 
 The next section will show you how to consume the service you created.
+
+### Consuming The Service
+
+HXF-WS promotes support for several types of clients as you may noticed. It is possible to consume the same service from several clients such as .net, Java, Android, JavaScript and others. The simplicity of the used standards in HXF-WS allows to add support to other types of clients easily while preserving functionality and efficiency.
+
+In this section you are going to consume the above service from a console application.
+
+Add a new console application to your solution and name it something like "TestClient", add the "Newtonsoft.Json.dll" assembly to your console application. it can be found in the downloaded archive of HXF.
+
+Download the proxy source code for C# from the web service handler page (Click on C# link), extract the downloaded zip archive. The archive will contain one C# file for each exposed interface. Add the extracted C# file to your project. this file will contain the proxy source code to make it easy to consume your service, note that you need to set the correct URL for your service, so change the line:
+`private const string SERVICE_URL = "";` to have `SERVICE_URL` assigned to your service URL, in our case it becomes: `private const string SERVICE_URL = "http://localhost:53144/Service.ashx";`.
+
+The code below shows how to consume the service.
+
+```c#
+static void Main(string[] args)
+{
+    SampleServiceClient client = new SampleServiceClient();
+    JObject j1 = client.SayHello("HXF");
+    Console.WriteLine(j1["Value"]);
+
+    JObject j2 = client.Sum(5, 3);
+    Console.WriteLine(j2["Value"]);
+}
+```
+
+You should have your console print "Hello, HXF" and 8.
+
+
+
+
+
+

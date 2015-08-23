@@ -151,7 +151,13 @@ In this section you are going to consume the above service from a console applic
 Add a new console application to your solution and name it something like "TestClient", add the "Newtonsoft.Json.dll" assembly to your console application. it can be found in the downloaded archive of HXF.
 
 Download the proxy source code for C# from the web service handler page (Click on C# link), extract the downloaded zip archive. The archive will contain one C# file for each exposed interface. Add the extracted C# file to your project. this file will contain the proxy source code to make it easy to consume your service, note that you need to set the correct URL for your service, so change the line:
-`private const string SERVICE_URL = "";` to have `SERVICE_URL` assigned to your service URL, in our case it becomes: `private const string SERVICE_URL = "http://localhost:53144/Service.ashx";`.
+```c#
+private const string SERVICE_URL = "";
+``` 
+to have `SERVICE_URL` assigned to your service URL, in our case it becomes: 
+```c#
+private const string SERVICE_URL = "http://localhost:53144/Service.ashx";
+```
 
 The code below shows how to consume the service.
 
@@ -169,8 +175,7 @@ static void Main(string[] args)
 
 You should have your console print "Hello, HXF" and 8.
 
-
-
+_This tutorial explained how to consume a simple HXF service from a C# client, it is up to you to try consuming the service from other supported clients as well._
 
 
 

@@ -10,13 +10,13 @@ Download HXF release 1.2 from [here](https://github.com/kumait/HXF.net/blob/mast
 
 Create a new solution in Visual Studio, the "ASP.NET Empty Web Application" is the recommended template for this tutorial. Set the name of the web project to something like "HXFWebService" and the solution name to "HXFTest".
 
-Add the following assemblies to your newly created project:
+![Creating Solution](https://github.com/kumait/HXF.net/blob/master/WikiAssets/images/FCB19A1E-B160-4361-9425-737DC9ED5C40.PNG)
+
+Add the following assemblies to your newly created project.
 * HXF.Common.dll
 * HXF.WebServices.dll
 * HXF.WebServices.Server.dll
 * Newtonsoft.Json.dll
-
-![Creating Solution](https://github.com/kumait/HXF.net/blob/master/WikiAssets/images/FCB19A1E-B160-4361-9425-737DC9ED5C40.PNG)
 
 ### Creating Interface and Class
 HXF allows you to expose any POCI (Plain Old C# Interface, or to be more accurate any .net interface written in any .net language) as a web service, you are not required to implement any custom interfaces nor using any special attributes, and there is no restriction on the types you can return from your web methods.
@@ -182,5 +182,4 @@ static void Main(string[] args)
 You should have your console print "Hello, HXF" and 8.
 
 _This tutorial explained how to consume a simple HXF service from a C# client, it is up to you to try consuming the service from other supported clients as well._
-
 

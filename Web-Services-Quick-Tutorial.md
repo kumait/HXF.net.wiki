@@ -66,7 +66,7 @@ public class Service : IHttpHandler
 }
 ```
 
-The core of HXF-WS depends on a class called "HxfHandler" which implements "IHttpHandler". So, You are going to change your handler code to make it extend "HxfHandler" instead of implementing "IHttpHandler" directly. You will also write a constructor in your handler to tell the HXF what interfaces are you going to expose as services. Note that you can use a single handler to expose multiple interfaces as one service.
+The core of HXF-WS depends on a the `HxfHandler` class which implements `IHttpHandler`. So, You are going to change your handler code to make it extend `HxfHandler` instead of implementing `IHttpHandler` directly. You will also write a constructor in your handler to tell the HXF what interfaces are you going to expose as services. Note that you can use a single handler to expose multiple interfaces as one service.
 
 Change your handler code to look as below.
 
@@ -82,6 +82,9 @@ public class Service : HxfHandler
 }
 ```
 
-The above code shows how simple it is to expose an interface as a web service, as you can see, you need only to create a `ServiceConfig` instance and add the interfaces you need to be exposed to it, the last line assigns your `ServiceConfig` instance to the `runtimeConfig` property of `HxfHandler`. You can use `runtimeConfig` to customize the handler. This is covered in other tutorials. 
+The above code shows how simple it is to expose an interface as a web service, as you can see, you need only to create a `ServiceConfig` instance and add the interfaces you need to be exposed to it, the last line assigns your `ServiceConfig` instance to the `runtimeConfig` property of `HxfHandler`. You can use `runtimeConfig` to customize the handler such as enabling [CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/Access_control_CORS) or adding a latency to your service. This is covered in other tutorials. 
 
 ### Testing The Service
+
+It is now the time to check if your service is running correctly. To do this, run your web project and navigate to your generic handler, Visual Studio doesn't allow a handler to be set as a start up page so you might need to enter the URL for the handler manually in your browser.
+

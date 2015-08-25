@@ -68,7 +68,7 @@ In this section we are going to use the generated data access layer source files
 Create a new project using the "Console Application" template. Add the generated data access files to your project, you also need to add the "HXF.Persistence.dll" assembly to the project. Add the below code to your Main method.
 
 ```c#
-string connectionString = "Data Source=mcsdgis;initial catalog=HXF_TEST;User=sa;Password=244633;";
+string connectionString = "Data Source=<server>;initial catalog=HXF_TEST;User=sa;Password=<password>;";
 using (SqlConnection conn = new SqlConnection(connectionString))
 {
     conn.Open();

@@ -83,5 +83,7 @@ using (SqlConnection conn = new SqlConnection(connectionString))
 }
 ```
 
-The above code shows how it is possible to get all the information from the stored procedure without having to deal 
+The above code shows how it is possible to get the data returned from the stored procedure as generic lists directly, it shows also how the output parameter was mapped to a `ref` parameter in C#.
+
+Try to call other procedures from the database, you are encouraged also to have a look at the generated data access layer files, the generated source code is designed to be read and altered when necessary by developers. However, please note that these files are auto-generated so becareful not to lose the changes you applied manually.
 

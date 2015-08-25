@@ -87,3 +87,4 @@ The above code shows how it is possible to get the data returned from the stored
 
 Try to call other procedures from the database, you are encouraged also to have a look at the generated data access layer files, the generated source code is designed to be read and altered when necessary by developers. However, please note that these files are auto-generated so becareful not to lose the changes you applied manually.
 
+_This tutorial showed the main features of HXF-P which is to generate data access layer code in no time. Getting used to this model of work where all data operations are done using stored procedure might be strange at start, but we think this model is much cleaner and efficient than using ORM tools_.

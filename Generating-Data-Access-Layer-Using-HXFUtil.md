@@ -27,7 +27,7 @@ To generate the database [CRUD](https://en.wikipedia.org/wiki/Create,_read,_upda
 
 ![main interface](https://github.com/kumait/HXF.net/blob/master/WikiAssets/images/6AD739EF-7CFC-4ECB-A61D-CEF7DA05415D.png)
 
-Start HXFUtil, in the Data Access group set the connection string for your database, you can do that manually or by openning the connection dialog. Next, select the location where you want the generated source code to be saved. Save your configuration by clicking the save icon in the main toolbar.
+Start HXFUtil, in the Data Access group set the connection string for your database, you can do that manually or by openning the connection dialog. Next, save your configuration by clicking the save icon in the main toolbar.
 
 To generate CRUD stored procedures in your database go to "Operations" menu and then click on "Update Database". HXF-P will analyze your database tables and generate some stored procedures according to them. After the operation is done, goto your database and have a look at the generated stored procedures.
 

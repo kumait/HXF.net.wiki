@@ -4,7 +4,7 @@ _This tutorial shows how to create a light-weight web service based on HXF._
 
 ### Downloading Needed Assemblies
 
-Download HXF release 1.2 from [here](https://github.com/kumait/HXF.net/blob/master/Releases/HXF_1.2.zip).
+Download HXF release 1.2 from [here](https://github.com/kumait/HXF.net/blob/master/Releases/HXF_1.2.zip?raw=true).
 
 ### Creating The Visual Studio Solution
 
